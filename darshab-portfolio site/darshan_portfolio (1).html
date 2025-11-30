@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Darshan Parmar — Digital Marketer, Content Strategist & Growth Specialist. Portfolio showcasing projects, skills and contact." />
+  <title>Darshan Parmar - Portfolio</title>
+  <style>
+    /* ---- Reset & base ---- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root{
+      --accent-1: #667eea;
+      --accent-2: #764ba2;
+      --text: #222;
+      --muted: #666;
+      --bg: #f5f5f5;
+      --card: #fff;
+      --nav-height: 64px;
+    }
+
+    html,body{height:100%;}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{color:inherit}
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus{
+      left: 1rem; top: 1rem; width: auto; height: auto; padding: 8px 12px; background:#000; color:#fff; border-radius:4px; z-index:9999;
+    }
+
+    /* ---- Nav ---- */
+    nav {
+      background: var(--card);
+      padding: 0 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: fixed;
+      width: 100%;
+      height: var(--nav-height);
+      top: 0; left:0;
+      z-index: 1000;
+      display:flex; align-items:center; justify-content:center;
+      transition: transform 0.28s ease;
+    }
+
+    .nav-inner{ width:100%; max-width:1200px; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+
+    .brand{ font-weight:700; color:var(--text); text-decoration:none }
+
+    .nav-links{ list-style:none; display:flex; gap:1.5rem; align-items:center; }
+    .nav-links a{ text-decoration:none; color:var(--text); font-weight:500; }
+    .nav-links a:hover, .nav-links a:focus{ color: var(--accent-1); outline:none }
+
+    .nav-toggle{ display:none; background:transparent; border:0; font-size:1.4rem; cursor:pointer }
+
+    /* ---- Hero ---- */
+    .hero {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      color: white;
+      padding: calc(var(--nav-height) + 80px) 1.25rem 80px;
+      text-align: center;
+      margin-top: 0; /* nav is fixed so hero padding handles spacing */
+    }
+
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 3rem); margin-bottom:0.6rem; animation: fadeInUp 700ms ease both }
+    .hero p { font-size: clamp(1rem, 2.2vw, 1.25rem); margin-bottom:1.2rem; opacity:0; animation: fadeInUp 700ms ease 120ms both }
+
+    .btn { display:inline-block; padding:10px 20px; background:var(--card); color:var(--accent-1); text-decoration:none; border-radius:8px; font-weight:600; box-shadow:0 6px 16px rgba(0,0,0,0.08); }
+    .btn:hover, .btn:focus{ transform:translateY(-3px); }
+
+    section{ max-width:1200px; margin:0 auto; padding:64px 1.25rem; }
+    h2{ font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom:2rem; text-align:center }
+
+    .about-content{ display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center }
+    .about-text p{ margin-bottom:1rem; font-size:1.05rem; color:var(--muted) }
+
+    .skills{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem }
+    .skill-tag{ background:var(--accent-1); color:white; padding:6px 12px; border-radius:999px; font-size:0.88rem }
+
+    .projects-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:1.25rem }
+    .project-card{ background:var(--card); border-radius:10px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.06); transition: transform 220ms ease, box-shadow 220ms ease }
+    .project-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,0.08) }
+    .project-image{ height:160px; display:flex; align-items:center; justify-content:center; font-size:3rem; color:#fff; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); }
+    .project-content{ padding:1rem }
+    .project-content h3{ margin-bottom:0.5rem }
+    .project-content p{ color:var(--muted); margin-bottom:0.75rem }
+
+    .contact-content{ text-align:center; background:var(--card); padding:2rem; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06) }
+    .contact-links{ display:flex; justify-content:center; gap:1rem; margin-top:1.25rem }
+    .contact-links a{ color:var(--accent-1); text-decoration:none; font-weight:600 }
+
+    footer{ background:#111; color:#fff; text-align:center; padding:2rem; margin-top:2rem }
+
+    /* Utilities */
+    .container{ max-width:1200px; margin:0 auto }
+
+    /* Animations */
+    @keyframes fadeInUp{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:translateY(0) } }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .about-content{ grid-template-columns:1fr }
+    }
+
+    @media (max-width:720px){
+      .nav-links{ display:none; position:absolute; top:var(--nav-height); right:0; background:var(--card); width:240px; flex-direction:column; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); border-radius:6px; }
+      .nav-links.show{ display:flex }
+      .nav-toggle{ display:block }
+      .project-image{ height:140px }
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Focus outlines for accessibility */
+    a:focus, button:focus { outline: 3px solid rgba(102,126,234,0.18); outline-offset:3px }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home">Darshan</a>
+
+      <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle menu">☰</button>
+
+      <ul id="primary-navigation" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Hi, I'm Darshan Parmar</h1>
+      <p>Digital Marketer • Content Strategist • Growth Specialist</p>
+      <a class="btn" href="#projects">View My Work</a>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>I'm a passionate digital marketer who builds data-driven campaigns that convert. I specialize in SEO, social media, Google Ads and content strategy to help brands grow online.</p>
+          <p>Outside work I read marketing case studies, run experiments and try to simplify complex strategies into practical steps.</p>
+
+          <div class="skills" aria-label="Skills list">
+            <span class="skill-tag">SEO</span>
+            <span class="skill-tag">Social Media</span>
+            <span class="skill-tag">Google Ads</span>
+            <span class="skill-tag">Content Strategy</span>
+            <span class="skill-tag">Analytics</span>
+          </div>
+        </div>
+
+        <div class="about-image" aria-hidden="true">
+          <!-- Decorative SVG -->
+          <svg width="300" height="300" viewBox="0 0 400 400" role="img" aria-hidden="true">
+            <circle cx="200" cy="200" r="150" fill="var(--accent-1)" opacity="0.14"/>
+            <circle cx="200" cy="200" r="100" fill="var(--accent-2)" opacity="0.16"/>
+            <circle cx="200" cy="200" r="50" fill="var(--accent-1)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">My Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-image" aria-hidden="true">🚀</div>
+          <div class="project-content">
+            <h3>Project One</h3>
+            <p>A modern web application built with React and Node.js. Features user auth, real-time updates and responsive UI.</p>
+            <div class="skills"><span class="skill-tag">React</span><span class="skill-tag">Node.js</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image" aria-hidden="true">💡</div>
+          <div class="project-content">
+            <h3>Project Two</h3>
+            <p>Task management solution with a simple UI and thoughtful UX patterns. Built around modern JS and performance best practices.</p>
+            <div class="skills"><span class="skill-tag">JavaScript</span><span class="skill-tag">CSS</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image" aria-hidden="true">🎨</div>
+          <div class="project-content">
+            <h3>Project Three</h3>
+            <p>A creative portfolio demonstrating design and animation with lightweight code and quick load times.</p>
+            <div class="skills"><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get In Touch</h2>
+      <div class="contact-content">
+        <p>Open for projects, collaborations, and full-time opportunities. Let's build something that moves the needle.</p>
+
+        <!-- Contact links (kept for convenience) -->
+        <div class="contact-links">
+          <a id="email-link" href="mailto:darshanparmar12175@gmail.com">Email</a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer">Twitter</a>
+        </div>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid rgba(0,0,0,0.06);" />
+
+        <!-- Contact form: supports Formspree (action) and Netlify (data-netlify) -->
+        <form id="contact-form" class="contact-form" method="POST" action="https://formspree.io/f/yourformid" aria-label="Contact form">
+          <!-- If you prefer Netlify forms, remove action and add: data-netlify="true" -->
+          <!-- <form data-netlify="true" id="contact-form" class="contact-form" method="POST"> -->
+
+          <!-- Honeypot field (spam trap) -->
+          <label style="display:none">Do not fill <input name="bot-field" tabindex="-1"></label>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:14px;">
+            <label style="flex:1 1 260px; display:flex; flex-direction:column; gap:6px; font-weight:600; color:var(--muted);">
+              Your name
+              <input name="name" id="cf-name" required type="text" placeholder="Your full name" style="padding:10px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08);">
+            </label>
+
+            <label style="flex:1 1 260px; display:flex; flex-direction:column; gap:6px; font-weight:600; color:var(--muted);">
+              Email
+              <input name="email" id="cf-email" required type="email" placeholder="you@domain.com" style="padding:10px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08);">
+            </label>
+          </div>
+
+          <label style="display:block; margin-top:12px; font-weight:600; color:var(--muted);">Message
+            <textarea name="message" id="cf-message" required rows="6" placeholder="Write your project brief or message..." style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); margin-top:8px;"></textarea>
+          </label>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-top:14px; justify-content:center;">
+            <button type="submit" class="btn" style="background:var(--accent-1); color:#fff;">Send Message</button>
+            <button type="button" id="cf-reset" class="btn" style="background:transparent; border:1px solid rgba(0,0,0,0.06); color:var(--text);">Reset</button>
+          </div>
+
+          <p id="cf-status" style="margin-top:12px; color:var(--muted); text-align:center; font-size:0.95rem;" aria-live="polite"></p>
+        </form>
+
+      </div>
+
+      <script>
+        (function(){
+          const form = document.getElementById('contact-form');
+          const status = document.getElementById('cf-status');
+          const resetBtn = document.getElementById('cf-reset');
+
+          // Helper: show status
+          function show(msg, ok=true){ status.textContent = msg; status.style.color = ok ? 'green' : 'crimson'; }
+
+          // Reset handler
+          resetBtn && resetBtn.addEventListener('click', ()=>{ form.reset(); status.textContent=''; });
+
+          // Intercept submit to provide friendly UX and support Formspree / Netlify
+          form && form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            status.textContent = '';
+
+            // Simple client validation
+            const name = document.getElementById('cf-name').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const message = document.getElementById('cf-message').value.trim();
+            const bot = form.querySelector('input[name="bot-field"]').value;
+
+            if(bot){ // honeypot
+              return show('Bot detected. Ignored.', false);
+            }
+            if(!name || !email || !message){
+              return show('Please complete all fields before sending.', false);
+            }
+
+            // Update UI
+            show('Sending...', true);
+
+            // If the form has an action attribute (e.g., Formspree), use fetch to POST
+            const action = form.getAttribute('action');
+            try{
+              if(action){
+                const formData = new FormData(form);
+                const res = await fetch(action, {
+                  method: 'POST',
+                  body: formData,
+                  headers: { 'Accept': 'application/json' }
+                });
+
+                if(res.ok){
+                  show('Thanks — your message was sent! I’ll reply soon.');
+                  form.reset();
+                }else{
+                  const data = await res.json().catch(()=> ({}));
+                  show(data?.error || 'Submission failed. Try again or email directly.', false);
+                }
+
+              }else{
+                // No action -> likely Netlify forms. Let the browser submit normally.
+                form.submit();
+              }
+            }catch(err){
+              console.error(err);
+              show('Network error — try again or email directly.', false);
+            }
+
+          });
+        })();
+      </script>
+    </section>
+
+    <footer>
+      <p>&copy; <span id="year">2025</span> Darshan Parmar. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // NAV TOGGLE (accessible)
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.getElementById('primary-navigation');
+    toggle && toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Smooth scrolling for internal links (works for keyboard too)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(!href || href === '#') return;
+        const target = document.querySelector(href);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // close mobile nav after click
+          if(navLinks.classList.contains('show')){ navLinks.classList.remove('show'); toggle.setAttribute('aria-expanded','false'); }
+        }
+      });
+    });
+
+    // Hide nav on scroll down, show on scroll up
+    let lastScroll = 0;
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      const current = window.pageYOffset;
+      if(current > lastScroll && current > 120){ nav.style.transform = 'translateY(-110%)'; }
+      else{ nav.style.transform = 'translateY(0)'; }
+      lastScroll = current;
+    }, { passive: true });
+
+    // Copy email button
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn && copyBtn.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText('darshanparmar12175@gmail.com');
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(()=> copyBtn.textContent = 'Copy', 2000);
+      }catch(err){
+        alert('Copy failed — you can still use the Email link.');
+      }
+    });
+
+    // Update footer year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Improve focus visibility for keyboard users when using Tab only
+    (function(){
+      function handleFirstTab(e){ if(e.key === 'Tab'){ document.body.classList.add('user-is-tabbing'); window.removeEventListener('keydown', handleFirstTab); } }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
